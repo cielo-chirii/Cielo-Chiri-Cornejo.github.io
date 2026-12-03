@@ -2,9 +2,93 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Mi Página Web</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cielo Chiri | Mi Página Web</title>
+  <style>
+    /* Colores y tipografía general */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f3e7e9 0%, #e3eeff 100%);
+      color: #2d3748;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Tarjeta principal */
+    .tarjeta {
+      background: #ffffff;
+      max-width: 600px;
+      width: 90%;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    h1 {
+      color: #4a5568;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+
+    p {
+      line-height: 1.6;
+      color: #718096;
+      margin-bottom: 25px;
+    }
+
+    /* Sección de etiquetas o habilidades */
+    .etiquetas {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .etiqueta {
+      background-color: #ebf4ff;
+      color: #3182ce;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Botón interactivo */
+    .boton {
+      display: inline-block;
+      background-color: #5a67d8;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    .boton:hover {
+      background-color: #434190;
+    }
+  </style>
 </head>
 <body>
-  <h1>¡Hola! Bienvenido a mi página web</h1>
+
+  <div class="tarjeta">
+    <h1>¡Hola! Soy Cielo</h1>
+    <p>Bienvenido a mi espacio personal en la web. Aquí comparto mis proyectos, ideas y contacto.</p>
+    
+    <div class="etiquetas">
+      <span class="etiqueta">Diseño Web</span>
+      <span class="etiqueta">Proyectos</span>
+      <span class="etiqueta">Portafolio</span>
+    </div>
+
+    <a href="https://github.com/cielo-chirii" class="boton" target="_blank">Ver mi GitHub</a>
+  </div>
+
 </body>
 </html>
