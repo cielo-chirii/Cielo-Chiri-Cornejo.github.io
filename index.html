@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cielo Lucia Chiri Cornejo · Portafolio Personal</title>
-  <!-- Fuentes editoriales de Google Fonts -->
+  <title>Cielo Lucia Chiri Cornejo — Administración & Estrategia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --fondo: #faf8f5;           /* Marfil editorial claro */
-      --superficie: #f1ede6;      /* Crema suave para tarjetas */
-      --primario: #14281d;        /* Verde bosque profundo */
-      --acento: #b85d3b;          /* Terracota / cobre elegante */
-      --texto-suave: #525d56;
-      --borde: rgba(20, 40, 29, 0.14);
+      --bg: #0b1120;             /* Fondo azul pizarra oscuro */
+      --card: #151f32;           /* Tarjetas en azul noche */
+      --card-hover: #1c2942;     /* Hover de tarjetas */
+      --ink: #f1f5f9;            /* Texto principal claro */
+      --muted: #94a3b8;          /* Texto secundario gris azulado */
+      --accent: #38bdf8;         /* Cian ejecutivo luminoso */
+      --accent-indigo: #4338ca;  /* Índigo profundo para bloque destacado */
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --border: #26334d;
     }
 
     * {
@@ -27,511 +29,634 @@
     }
 
     body {
-      background-color: var(--fondo);
-      color: var(--primario);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.65;
-      padding: 0 24px;
+      background: radial-gradient(circle at top center, #131d33 0%, var(--bg) 65%);
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 24px 18px 60px;
     }
 
-    .contenedor {
-      max-width: 1080px;
+    .wrapper {
+      max-width: 980px;
       margin: 0 auto;
     }
 
-    /* Barra superior */
-    header {
+    /* Navegación superior tipo píldora flotante */
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--borde);
-      font-size: 0.82rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
+      padding: 14px 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    .marca {
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      color: var(--acento);
+      font-size: 1rem;
+      color: var(--ink);
       text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    nav {
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .nav-links {
       display: flex;
-      gap: 24px;
+      gap: 18px;
       flex-wrap: wrap;
     }
 
-    nav a {
-      color: var(--primario);
+    .nav-links a {
       text-decoration: none;
+      color: var(--muted);
+      font-size: 0.86rem;
       font-weight: 500;
       transition: color 0.2s;
     }
 
-    nav a:hover {
-      color: var(--acento);
+    .nav-links a:hover {
+      color: var(--accent);
     }
 
-    /* Portada Asimétrica (Hero) */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 50px;
-      align-items: center;
-      padding: 75px 0 85px;
-      border-bottom: 1px solid var(--borde);
+    /* Portada centrada limpia */
+    .intro {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 56px;
     }
 
-    .etiqueta-superior {
+    .pill-facultad {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       font-size: 0.78rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--acento);
-      font-weight: 700;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 999px;
       margin-bottom: 20px;
-      display: block;
     }
 
-    .hero h1 {
-      font-size: clamp(3rem, 6vw, 4.6rem);
-      line-height: 1.02;
-      font-weight: 700;
-      letter-spacing: -1.5px;
+    .intro h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+      line-height: 1.08;
+      letter-spacing: -1.2px;
+      margin-bottom: 18px;
+      color: #ffffff;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 1.06rem;
       margin-bottom: 28px;
     }
 
-    .hero h1 span {
-      display: block;
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-weight: 600;
-      color: var(--acento);
-      font-size: clamp(3.3rem, 6.5vw, 5rem);
-      letter-spacing: 0;
-    }
-
-    .hero-descripcion {
-      color: var(--texto-suave);
-      font-size: 1.05rem;
-      max-width: 480px;
-      margin-bottom: 34px;
-    }
-
-    .btn-editorial {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 28px;
-      border: 1px solid var(--primario);
-      border-radius: 999px;
-      color: var(--primario);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      transition: all 0.25s ease;
-    }
-
-    .btn-editorial:hover {
-      background: var(--primario);
-      color: var(--fondo);
-    }
-
-    /* Recuadro de retrato lateral */
-    .marco-retrato {
-      background: var(--superficie);
-      border: 1px solid var(--borde);
-      border-radius: 16px;
-      aspect-ratio: 4 / 5;
+    .cta-group {
       display: flex;
-      flex-direction: column;
       justify-content: center;
-      align-items: center;
-      position: relative;
-      padding: 30px;
-      overflow: hidden;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .inicial-grande {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 7rem;
-      color: var(--acento);
-      line-height: 1;
-    }
-
-    .nota-retrato {
-      font-size: 0.8rem;
-      color: var(--texto-suave);
-      margin-top: 10px;
-    }
-
-    .sello-esquina {
-      position: absolute;
-      bottom: 20px;
-      left: 20px;
-      background: var(--fondo);
-      border: 1px solid var(--borde);
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-
-    /* Secciones numeradas (01, 02, 03, 04) */
-    .seccion {
-      padding: 80px 0;
-      border-bottom: 1px solid var(--borde);
-    }
-
-    .cabecera-seccion {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 40px;
-      align-items: start;
-      margin-bottom: 48px;
-    }
-
-    .numero-seccion {
-      font-size: 0.78rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--acento);
-      font-weight: 700;
-      display: block;
-      margin-bottom: 10px;
-    }
-
-    .cabecera-seccion h2 {
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      line-height: 1.12;
-      letter-spacing: -0.8px;
-    }
-
-    .texto-seccion p {
-      color: var(--texto-suave);
-      font-size: 1.02rem;
-      margin-bottom: 16px;
-    }
-
-    /* Cuadrícula de 3 tarjetas (02) */
-    .grid-tres {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 22px;
-    }
-
-    .tarjeta-editorial {
-      background: var(--superficie);
-      border: 1px solid var(--borde);
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+      text-decoration: none;
+      padding: 12px 24px;
       border-radius: 12px;
-      padding: 32px 26px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .tarjeta-editorial:hover {
-      transform: translateY(-4px);
-      border-color: var(--acento);
-    }
-
-    .tarjeta-num {
-      font-size: 0.8rem;
       font-weight: 700;
-      color: var(--acento);
-      display: block;
-      margin-bottom: 18px;
+      font-size: 0.92rem;
+      transition: transform 0.2s, opacity 0.2s;
     }
 
-    .tarjeta-editorial h3 {
-      font-size: 1.25rem;
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+    }
+
+    /* Cuadrícula Bento (Bloques asimétricos) */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+      margin-bottom: 56px;
+    }
+
+    .bento-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .bento-box:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-12 { grid-column: span 12; }
+
+    .box-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      color: var(--accent);
       margin-bottom: 10px;
+      display: block;
     }
 
-    .tarjeta-editorial p {
-      color: var(--texto-suave);
+    .bento-box h2, .bento-box h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .bento-box h2 { font-size: 1.45rem; }
+    .bento-box h3 { font-size: 1.15rem; }
+
+    .bento-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Bloque destacado de color */
+    .box-accent {
+      background: linear-gradient(135deg, #3730a3 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+    }
+
+    .box-accent:hover {
+      background: linear-gradient(135deg, #4338ca 0%, #1d4ed8 100%);
+    }
+
+    .box-accent .box-tag {
+      color: #a5b4fc;
+    }
+
+    .box-accent p {
+      color: #e0e7ff;
+    }
+
+    /* Lista de tags */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Encabezados de sección */
+    .section-block {
+      margin-bottom: 52px;
+    }
+
+    .section-header {
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      color: #ffffff;
+    }
+
+    .section-header p {
+      color: var(--muted);
       font-size: 0.94rem;
     }
 
-    /* Lista de enlaces propios (03) */
-    .lista-enlaces {
-      display: flex;
-      flex-direction: column;
+    /* Sección de Enlaces Personales */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
     }
 
-    .fila-enlace {
+    .social-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 22px 12px;
-      border-bottom: 1px solid var(--borde);
+      padding: 18px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       text-decoration: none;
-      color: var(--primario);
-      transition: padding-left 0.25s ease, color 0.25s ease;
-    }
-
-    .fila-enlace:first-child {
-      border-top: 1px solid var(--borde);
-    }
-
-    .fila-enlace:hover {
-      padding-left: 22px;
-      color: var(--acento);
-    }
-
-    .enlace-titulo {
-      font-size: 1.15rem;
+      color: var(--ink);
       font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s;
     }
 
-    .enlace-detalle {
-      font-size: 0.85rem;
-      color: var(--texto-suave);
-      letter-spacing: 0.5px;
+    .social-card:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--card-hover);
     }
 
-    /* Cuadrícula para enlaces de otras personas / compañeros (04) */
-    .grid-companeros {
+    /* Tarjetas de Voluntariados y Diplomado */
+    .formation-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
 
-    .tarjeta-companero {
-      background: var(--superficie);
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-      padding: 22px 24px;
-      text-decoration: none;
-      color: var(--primario);
+    .formation-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      transition: all 0.25s ease;
+      transition: border-color 0.2s, transform 0.2s, background 0.2s;
     }
 
-    .tarjeta-companero:hover {
-      border-color: var(--acento);
-      transform: translateY(-3px);
-      background: #ebe5dc;
+    .formation-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      background: var(--card-hover);
     }
 
-    .info-companero h3 {
-      font-size: 1.05rem;
+    .formation-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
       font-weight: 700;
-      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      width: fit-content;
     }
 
-    .info-companero span {
-      font-size: 0.84rem;
-      color: var(--texto-suave);
+    .formation-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .formation-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .formation-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .formation-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Directorio de Docente y Compañeros */
+    .network-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .person-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--card);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .person-item:hover {
+      border-color: var(--accent);
+      background: var(--card-hover);
+    }
+
+    .person-meta strong {
       display: block;
+      font-size: 0.96rem;
+      color: #ffffff;
     }
 
-    .flecha-companero {
-      font-size: 1.2rem;
-      color: var(--acento);
-      font-weight: bold;
+    .person-meta span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .arrow-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
     }
 
     footer {
-      padding: 36px 0;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 15px;
-      font-size: 0.85rem;
-      color: var(--texto-suave);
-      border-top: 1px solid var(--borde);
+      text-align: center;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
     }
 
-    /* Adaptación a celulares */
     @media (max-width: 768px) {
-      .hero, .cabecera-seccion {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-      nav {
-        gap: 14px;
+      .span-7, .span-5, .span-4 {
+        grid-column: span 12;
       }
     }
   </style>
 </head>
 <body>
 
-  <div class="contenedor">
+  <div class="wrapper">
     <!-- Barra superior -->
-    <header>
-      <a href="#" class="marca">CCC / PERSONAL</a>
-      <nav>
-        <a href="#sobre-mi">Sobre mí</a>
-        <a href="#intereses">Enfoque</a>
-        <a href="#enlaces">Contacto</a>
-        <a href="#red">Compañeros</a>
-      </nav>
+    <nav class="topbar">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span> Cielo Lucia Chiri Cornejo
+      </a>
+      <div class="nav-links">
+        <a href="#vision">Perfil y Habilidades</a>
+        <a href="#formacion">Voluntariado y Diplomado</a>
+        <a href="#canales">Mis Enlaces</a>
+        <a href="#red-academica">Docente y Red</a>
+      </div>
+    </nav>
+
+    <!-- Cabecera principal centrada -->
+    <header class="intro">
+      <span class="pill-facultad">Ciencias Económicas y Empresariales</span>
+      <h1>Cielo Lucia Chiri Cornejo</h1>
+      <p>
+        Estudiante universitaria de Administración y Negocios. Enfocada en diseñar estrategias colaborativas, liderar equipos y crear nuevos métodos empresariales que impulsen la transformación organizacional.
+      </p>
+      <div class="cta-group">
+        <a href="#canales" class="btn-primary">Conectar conmigo</a>
+        <a href="https://github.com/cielo-chirii" class="btn-outline" target="_blank">Explorar GitHub</a>
+      </div>
     </header>
 
-    <!-- Portada principal -->
-    <section class="hero">
-      <div>
-        <span class="etiqueta-superior">Página personal de Cielo Lucia Chiri Cornejo · Estudiante</span>
-        <h1>
-          Cielo Lucia
-          <span>Chiri Cornejo</span>
-        </h1>
-        <p class="hero-descripcion">
-          Estudiante de Administración y Negocios en la Facultad de Ciencias Económicas y Empresariales. Enfocado en estrategia colaborativa, gestión de equipos y liderazgo empresarial.
+    <!-- Cuadrícula Bento de Perfil y Habilidades -->
+    <section id="vision" class="bento-grid">
+      <div class="bento-box span-7">
+        <span class="box-tag">Enfoque Profesional</span>
+        <h2>Estrategia grupal y gestión moderna</h2>
+        <p>
+          Mi formación en Administración y Negocios se orienta a articular el talento de los equipos con objetivos claros, desarrollando metodologías ágiles para resolver retos empresariales reales.
         </p>
-        <a href="#sobre-mi" class="btn-editorial">Conóceme ↓</a>
-      </div>
-
-      <div class="marco-retrato">
-        <div class="inicial-grande">C.</div>
-        <span class="nota-retrato">Espacio para fotografía personal</span>
-        <div class="sello-esquina">Perfil Profesional</div>
-      </div>
-    </section>
-
-    <!-- 01 / Sobre mí -->
-    <section id="sobre-mi" class="seccion">
-      <div class="cabecera-seccion">
-        <div>
-          <span class="numero-seccion">01 / Una breve historia</span>
-          <h2>Sobre mí</h2>
-        </div>
-        <div class="texto-seccion">
-          <p>
-            Soy Cielo Lucia Chiri Cornejo, estudiante universitario de Administración y Negocios en la Facultad de Ciencias Económicas y Empresariales. Me interesa formar estrategia en grupo, enfocado en la gestión de equipos y el liderazgo.
-          </p>
-          <p>
-            Busco desarrollar nuevos métodos empresariales que impulsen la eficiencia y transformen la manera en que las organizaciones colaboran y crecen.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 / Enfoque e Intereses -->
-    <section id="intereses" class="seccion">
-      <div class="cabecera-seccion">
-        <div>
-          <span class="numero-seccion">02 / Lo que me mueve</span>
-          <h2>Estrategia &<br>liderazgo</h2>
-        </div>
-        <div class="texto-seccion">
-          <p>
-            La colaboración es el punto de partida. Esta sección reúne los pilares en los que baso mi formación académica, proyectos en grupo y metas profesionales.
-          </p>
+        <div class="chips">
+          <span class="chip">Planificación Estratégica</span>
+          <span class="chip">Liderazgo</span>
+          <span class="chip">Gestión de Equipos</span>
+          <span class="chip">Innovación Empresarial</span>
         </div>
       </div>
 
-      <div class="grid-tres">
-        <div class="tarjeta-editorial">
-          <span class="tarjeta-num">01</span>
-          <h3>Estrategia</h3>
-          <p>Formulación de planes colaborativos y análisis para impulsar decisiones empresariales acertadas.</p>
+      <div class="bento-box box-accent span-5">
+        <span class="box-tag">Propósito</span>
+        <h2>Transformar métodos de trabajo</h2>
+        <p>
+          Impulsar dinámicas colaborativas donde cada integrante aporte valor estratégico para alcanzar resultados sostenibles.
+        </p>
+      </div>
+
+      <!-- Bloque de Habilidades Personales -->
+      <div class="bento-box span-12">
+        <span class="box-tag">Competencias Interpersonales y Directivas</span>
+        <h3>Mis Habilidades Clave</h3>
+        <p>Capacidades orientadas a la comunicación efectiva, la gestión humana y la toma de decisiones en equipo.</p>
+        <div class="chips">
+          <span class="chip">Escucha activa</span>
+          <span class="chip">Solución de problemas y conflictos</span>
+          <span class="chip">Toma de decisiones</span>
+          <span class="chip">Relaciones interpersonales</span>
         </div>
-        <div class="tarjeta-editorial">
-          <span class="tarjeta-num">02</span>
-          <h3>Liderazgo</h3>
-          <p>Coordinación de equipos de trabajo potenciando el talento individual hacia objetivos comunes.</p>
-        </div>
-        <div class="tarjeta-editorial">
-          <span class="tarjeta-num">03</span>
-          <h3>Innovación</h3>
-          <p>Creación de nuevos métodos empresariales para modernizar procesos y transformar organizaciones.</p>
-        </div>
+      </div>
+
+      <div class="bento-box span-4">
+        <span class="box-tag">Pilar 01</span>
+        <h3>Dirección de Equipos</h3>
+        <p>Coordinación efectiva, comunicación clara y alineación hacia metas compartidas.</p>
+      </div>
+
+      <div class="bento-box span-4">
+        <span class="box-tag">Pilar 02</span>
+        <h3>Análisis Estratégico</h3>
+        <p>Evaluación de oportunidades de negocio y diseño de soluciones prácticas.</p>
+      </div>
+
+      <div class="bento-box span-4">
+        <span class="box-tag">Pilar 03</span>
+        <h3>Nuevos Métodos</h3>
+        <p>Aplicación de herramientas actuales para modernizar la gestión administrativa.</p>
       </div>
     </section>
 
-    <!-- 03 / Mis Enlaces y Contacto -->
-    <section id="enlaces" class="seccion">
-      <div class="cabecera-seccion">
-        <div>
-          <span class="numero-seccion">03 / Conexiones directas</span>
-          <h2>Mis enlaces &<br>contacto</h2>
-        </div>
-        <div class="texto-seccion">
-          <p>
-            Canales directos para revisar mis repositorios, conectar profesionalmente o escribirme un mensaje.
-          </p>
-        </div>
+    <!-- Apartado de Voluntariados y Diplomado -->
+    <section id="formacion" class="section-block">
+      <div class="section-header">
+        <h2>Voluntariados y Diplomado</h2>
+        <p>Programas de formación complementaria e iniciativas sociales en las que participo.</p>
       </div>
 
-      <div class="lista-enlaces">
-        <a href="https://github.com/cielo-chirii" class="fila-enlace" target="_blank">
-          <span class="enlace-titulo">GitHub (@cielo-chirii)</span>
-          <span class="enlace-detalle">Ver repositorios ↗</span>
-        </a>
-        <a href="https://www.linkedin.com/" class="fila-enlace" target="_blank">
-          <span class="enlace-titulo">LinkedIn Profesional</span>
-          <span class="enlace-detalle">Conectar ↗</span>
-        </a>
-        <a href="mailto:tu-correo@ejemplo.com" class="fila-enlace">
-          <span class="enlace-titulo">Correo Electrónico</span>
-          <span class="enlace-detalle">Escribir mensaje ↗</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- 04 / Enlaces de Otras Personas (Red Universitaria / Compañeros) -->
-    <section id="red" class="seccion" style="border-bottom: none;">
-      <div class="cabecera-seccion">
-        <div>
-          <span class="numero-seccion">04 / Red académica</span>
-          <h2>Compañeros &<br>colegas</h2>
-        </div>
-        <div class="texto-seccion">
-          <p>
-            Páginas personales y portafolios de compañeros de carrera y colaboradores con los que comparto proyectos e intereses académicos.
-          </p>
-        </div>
-      </div>
-
-      <div class="grid-companeros">
-        <!-- Persona 1 -->
-        <a href="https://dominickapfata-sudo.github.io/dominickrayapfatallaique.github.io/" class="tarjeta-companero" target="_blank">
-          <div class="info-companero">
-            <h3>Dominick Ray Apfata Llaique</h3>
-            <span>Página personal · Estudiante UCSP</span>
+      <div class="formation-grid">
+        <!-- Diplomado -->
+        <div class="formation-card">
+          <div>
+            <span class="formation-badge">Diplomado</span>
+            <h3>Nombre de tu Diplomado</h3>
+            <p>Institución organizadora · Especialización enfocada en gestión, estrategia o liderazgo.</p>
           </div>
-          <span class="flecha-companero">↗</span>
+          <a href="https://ejemplo-diplomado.com" class="formation-link" target="_blank">Visitar página del diplomado ↗</a>
+        </div>
+
+        <!-- Voluntariado 1 -->
+        <div class="formation-card">
+          <div>
+            <span class="formation-badge">Voluntariado</span>
+            <h3>Nombre del Voluntariado 1</h3>
+            <p>Organización o proyecto social · Apoyo en coordinación, gestión y trabajo comunitario.</p>
+          </div>
+          <a href="https://ejemplo-voluntariado1.com" class="formation-link" target="_blank">Visitar página web ↗</a>
+        </div>
+
+        <!-- Voluntariado 2 -->
+        <div class="formation-card">
+          <div>
+            <span class="formation-badge">Voluntariado</span>
+            <h3>Nombre del Voluntariado 2</h3>
+            <p>Iniciativa universitaria o social · Participación activa en proyectos de impacto.</p>
+          </div>
+          <a href="https://ejemplo-voluntariado2.com" class="formation-link" target="_blank">Visitar página web ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mis enlaces directos y sitio web -->
+    <section id="canales" class="section-block">
+      <div class="section-header">
+        <h2>Mis canales y sitio web</h2>
+        <p>Plataformas donde comparto mis avances y medios directos para escribirme.</p>
+      </div>
+
+      <div class="links-grid">
+        <a href="https://cielo-chirii.github.io/Cielo-Chiri-Cornejo.github.io/" class="social-card" target="_blank">
+          <span>Mi Sitio Web</span>
+          <span>↗</span>
+        </a>
+        <a href="https://github.com/cielo-chirii" class="social-card" target="_blank">
+          <span>GitHub</span>
+          <span>↗</span>
+        </a>
+        <a href="https://www.linkedin.com/" class="social-card" target="_blank">
+          <span>LinkedIn</span>
+          <span>↗</span>
+        </a>
+        <a href="mailto:tu-correo@ejemplo.com" class="social-card">
+          <span>Correo Electrónico</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Apartado del Profesor -->
+    <section id="red-academica" class="section-block">
+      <div class="section-header">
+        <h2>Docente a cargo</h2>
+        <p>Perfil profesional del profesor de la asignatura.</p>
+      </div>
+
+      <div class="network-list" style="margin-bottom: 40px;">
+        <a href="https://www.linkedin.com/" class="person-item" target="_blank">
+          <div class="person-meta">
+            <strong>Nombre y Apellido del Profesor</strong>
+            <span>Docente Universitario · Perfil de LinkedIn</span>
+          </div>
+          <span class="arrow-badge">in</span>
+        </a>
+      </div>
+
+      <!-- Enlaces de Compañeros -->
+      <div class="section-header">
+        <h2>Red universitaria y compañeros</h2>
+        <p>Portafolios y páginas personales de colegas de estudios.</p>
+      </div>
+
+      <div class="network-list">
+        <a href="https://dominickapfata-sudo.github.io/dominickrayapfatallaique.github.io/" class="person-item" target="_blank">
+          <div class="person-meta">
+            <strong>Dominick Ray Apfata Llaique</strong>
+            <span>Portafolio personal</span>
+          </div>
+          <span class="arrow-badge">↗</span>
         </a>
 
-        <!-- Persona 2 (Ejemplo listo para editar) -->
-        <a href="https://eduardoisaacrojasjuarez.github.io/" class="tarjeta-companero" target="_blank">
-          <div class="info-companero">
-            <h3>Eduardo Isaac Rojas Juarez</h3>
+        <a href="https://github.com/" class="person-item" target="_blank">
+          <div class="person-meta">
+            <strong>Nombre del Compañero 2</strong>
             <span>Administración y Negocios</span>
           </div>
-          <span class="flecha-companero">↗</span>
+          <span class="arrow-badge">↗</span>
         </a>
 
-        <!-- Persona 3 (Ejemplo listo para editar) -->
-        <a href="https://emelyanccari-ops.github.io" class="tarjeta-companero" target="_blank">
-          <div class="info-companero">
-            <h3>Emely Mirella Anccari Lopez</h3>
-            <span>Portafolio universitario</span>
+         <a href="https://github.com/" class="person-item" target="_blank">
+          <div class="person-meta">
+            <strong>Nombre del Compañero 2</strong>
+            <span>Administración y Negocios</span>
           </div>
-          <span class="flecha-companero">↗</span>
+          <span class="arrow-badge">↗</span>
         </a>
 
-         <!-- Persona 3 (Ejemplo listo para editar) -->
-        <a href="https://rafaelchirinosaspauza.github.io/sitio-web-sobre-mi-/" class="tarjeta-companero" target="_blank">
-          <div class="info-companero">
-            <h3>Rafael Chirinos Aspauza</h3>
-            <span>Portafolio universitario</span>
-         </a>
+         <a href="https://github.com/" class="person-item" target="_blank">
+          <div class="person-meta">
+            <strong>Nombre del Compañero 2</strong>
+            <span>Administración y Negocios</span>
           </div>
-          <span class="flecha-companero">↗</span>
+          <span class="arrow-badge">↗</span>
+        </a>
+
+        <a href="https://github.com/" class="person-item" target="_blank">
+          <div class="person-meta">
+            <strong>Nombre del Compañero 3</strong>
+            <span>Facultad de Ciencias Económicas</span>
+          </div>
+          <span class="arrow-badge">↗</span>
+        </a>
       </div>
     </section>
 
     <footer>
-      <span>© 2026 Cielo Lucia Chiri Cornejo</span>
-      <span>Administración y Negocios</span>
+      © 2026 Cielo Lucia Chiri Cornejo · Administración y Negocios
     </footer>
   </div>
 
 </body>
 </html>
+
+    
