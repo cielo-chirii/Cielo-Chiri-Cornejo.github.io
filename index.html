@@ -3,92 +3,238 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cielo Chiri | Mi Página Web</title>
+  <title>Cielo Chiri Cornejo | Administración y Estrategia</title>
   <style>
-    /* Colores y tipografía general */
-    body {
+    :root {
+      --primario: #1e293b;      /* Azul marino ejecutivo */
+      --acento: #2563eb;        /* Azul corporativo */
+      --acento-hover: #1d4ed8;
+      --fondo: #f1f5f9;
+      --texto-principal: #0f172a;
+      --texto-secundario: #475569;
+      --borde: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #f3e7e9 0%, #e3eeff 100%);
-      color: #2d3748;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%);
+      color: var(--texto-principal);
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
+      padding: 20px;
     }
 
-    /* Tarjeta principal */
-    .tarjeta {
+    .contenedor {
       background: #ffffff;
-      max-width: 600px;
-      width: 90%;
-      padding: 40px;
+      max-width: 720px;
+      width: 100%;
       border-radius: 20px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--borde);
+    }
+
+    /* Encabezado superior con acento ejecutivo */
+    .encabezado {
+      background: var(--primario);
+      color: #ffffff;
+      padding: 40px 35px;
       text-align: center;
     }
 
-    h1 {
-      color: #4a5568;
-      margin-bottom: 10px;
-      font-size: 2rem;
+    .insignia {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      color: #93c5fd;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
 
-    p {
-      line-height: 1.6;
-      color: #718096;
-      margin-bottom: 25px;
+    .encabezado h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
     }
 
-    /* Sección de etiquetas o habilidades */
-    .etiquetas {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
+    .subtitulo {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      font-weight: 400;
+    }
+
+    /* Cuerpo principal */
+    .cuerpo {
+      padding: 35px;
+    }
+
+    .perfil-texto {
+      color: var(--texto-secundario);
+      line-height: 1.7;
+      font-size: 1rem;
+      text-align: center;
       margin-bottom: 30px;
     }
 
+    /* Pilares de enfoque */
+    .pilares {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .pilar-card {
+      background: #f8fafc;
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 20px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pilar-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .pilar-card h3 {
+      color: var(--primario);
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .pilar-card p {
+      color: var(--texto-secundario);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    /* Áreas clave */
+    .etiquetas {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
     .etiqueta {
-      background-color: #ebf4ff;
-      color: #3182ce;
+      background: #eff6ff;
+      color: var(--acento);
+      border: 1px solid #dbeafe;
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 600;
     }
 
-    /* Botón interactivo */
-    .boton {
-      display: inline-block;
-      background-color: #5a67d8;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 12px 28px;
-      border-radius: 10px;
-      font-weight: bold;
-      transition: background-color 0.3s ease;
+    /* Botones de acción */
+    .acciones {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
-    .boton:hover {
-      background-color: #434190;
+    .boton-primario {
+      background: var(--acento);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 26px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s ease;
+    }
+
+    .boton-primario:hover {
+      background: var(--acento-hover);
+    }
+
+    .boton-secundario {
+      background: #ffffff;
+      color: var(--primario);
+      border: 1px solid #cbd5e1;
+      text-decoration: none;
+      padding: 12px 26px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s ease;
+    }
+
+    .boton-secundario:hover {
+      background: #f1f5f9;
+    }
+
+    .pie {
+      text-align: center;
+      padding: 18px;
+      background: #f8fafc;
+      border-top: 1px solid var(--borde);
+      color: #94a3b8;
+      font-size: 0.82rem;
     }
   </style>
 </head>
 <body>
 
-  <div class="tarjeta">
-    <h1>¡Hola! Soy Cielo</h1>
-    <p>Bienvenido a mi espacio personal en la web. Aquí comparto mis proyectos, ideas y contacto.</p>
-    
-    <div class="etiquetas">
-      <span class="etiqueta">Diseño Web</span>
-      <span class="etiqueta">Proyectos</span>
-      <span class="etiqueta">Portafolio</span>
-    </div>
+  <main class="contenedor">
+    <header class="encabezado">
+      <span class="insignia">Ciencias Económicas y Empresariales</span>
+      <h1>Cielo Chiri Cornejo</h1>
+      <p class="subtitulo">Estudiante de Administración y Negocios</p>
+    </header>
 
-    <a href="https://github.com/cielo-chirii" class="boton" target="_blank">Ver mi GitHub</a>
-  </div>
+    <section class="cuerpo">
+      <p class="perfil-texto">
+        Enfocado en la formulación de estrategia colaborativa, la gestión de equipos de alto rendimiento y el liderazgo organizacional, desarrollando nuevos métodos empresariales para impulsar la transformación y el crecimiento sostenible.
+      </p>
+
+      <div class="pilares">
+        <div class="pilar-card">
+          <h3>Estrategia Empresarial</h3>
+          <p>Análisis de modelos de negocio y diseño de soluciones innovadoras orientadas a resultados.</p>
+        </div>
+        <div class="pilar-card">
+          <h3>Liderazgo y Equipos</h3>
+          <p>Coordinación de grupos multidisciplinarios con enfoque en comunicación, sinergia y ejecución.</p>
+        </div>
+        <div class="pilar-card">
+          <h3>Innovación en Gestión</h3>
+          <p>Aplicación de metodologías ágiles y nuevos enfoques para modernizar procesos organizacionales.</p>
+        </div>
+      </div>
+
+      <div class="etiquetas">
+        <span class="etiqueta">Planificación Estratégica</span>
+        <span class="etiqueta">Gestión de Equipos</span>
+        <span class="etiqueta">Liderazgo</span>
+        <span class="etiqueta">Desarrollo de Negocios</span>
+      </div>
+
+      <div class="acciones">
+        <a href="https://github.com/cielo-chirii" class="boton-primario" target="_blank">Perfil de GitHub</a>
+        <a href="https://www.linkedin.com/in/cielo-lucía-chiri-cornejo-b916993a7?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="boton-secundario">Contactar</a>
+      </div>
+    </section>
+
+    <footer class="pie">
+      © 2026 Cielo Chiri Cornejo · Portafolio Profesional
+    </footer>
+  </main>
 
 </body>
 </html>
